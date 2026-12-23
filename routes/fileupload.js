@@ -119,6 +119,7 @@ const uploadQueue = async.queue(async function (task) {
             curr.domain = await findDomainUsingLLM(curr.title);
         }
         curr.link = await uploadPDF(req.files.pdfFile); // Call the uploadPDF function here
+        // curr.link = "google.com"; // Call the uploadPDF function here
         const datarow = [curr];
         await index(datarow);
     } catch (err) {

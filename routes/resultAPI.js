@@ -50,12 +50,13 @@ async function search(query) {
         let allHits = [];
 
         for (const q of queriesArray) {
+            console.log("processing query " + q);
+
             const searchResult = await client.search({
                 index: 'search-pdf-docs',
                 q: q
             });
-            console.log("processing query " + q);
-
+            console.log(searchResult)
             allHits.push(...searchResult.hits.hits);
         }
 
